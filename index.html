@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mess Tracker</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f4f6;
+  color:#111827;
+}
+
+header{
+  background:#2563eb;
+  color:white;
+  padding:14px;
+  text-align:center;
+}
+
+h2{margin:0;font-size:20px}
+
+.container{
+  max-width:500px;
+  margin:auto;
+  padding:10px;
+}
+
+.controls,.summary{
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+
+select{
+  width:100%;
+  padding:9px;
+  border:1px solid #ddd;
+  border-radius:7px;
+}
+
+.person{
+  background:white;
+  margin:6px 0;
+  padding:10px;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:0 1px 4px #0001;
+}
+
+.name{
+  font-size:14px;
+  font-weight:bold;
+  width:110px;
+}
+
+.meals{
+  display:flex;
+  gap:8px;
+}
+
+.meals label{
+  font-size:12px;
+  text-align:center;
+}
+
+.meals input{
+  display:block;
+  margin:auto;
+  width:19px;
+  height:19px;
+}
+
+.summary{
+  text-align:center;
+  line-height:1.8;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border:0;
+  border-radius:8px;
+  background:#2563eb;
+  color:white;
+  font-size:15px;
+}
+
+.pdf{
+  background:#16a34a;
+}
+
+.reset{
+  background:#dc2626;
+}
+
+.prices{
+  font-size:13px;
+  margin-top:10px;
+  text-align:center;
+  color:#475569;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🍽️ Mess Tracker</h2>
+</header>
+
+<div class="container">
+
+<div class="controls">
+
+<select id="day" onchange="loadDay()">
+<option value="0">Monday</option>
+<option value="1">Tuesday</option>
+<option value="2">Wednesday</option>
+<option value="3">Thursday</option>
+<option value="4">Friday</option>
+<option value="5">Saturday</option>
+<option value="6">Sunday</option>
+</select>
+
+<div class="prices">
+1 Meal = ₹45 &nbsp; | &nbsp;
+2 Meals = ₹90 &nbsp; | &nbsp;
+3 Meals = ₹120
+</div>
+
+</div>
+
+<div id="people"></div>
+
+<div class="summary">
+
+<strong>Today's Meals:</strong>
+<span id="todayMeals">0</span>
+
+<br>
+
+<strong>Today's Bill:</strong>
+₹<span id="todayBill">0</span>
+
+<br>
+
+<strong>Weekly Bill:</strong>
+₹<span id="weekBill">0</span>
+
+</div>
+
+<button onclick="saveData()">
+💾 Save
+</button>
+
+<button class="pdf" onclick="downloadBill()">
+📄 Download Weekly Bill PDF
+</button>
+
+<button class="reset" onclick="resetData()">
+🗑️ Reset
+</button>
+
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">
+</script>
+
+
+<script>
+
+const members=[
+"Sabari Ananth",
+"Vishwa",
+"Kalai Amuthan",
+"Jokser",
+"Yogesh",
+"Nithish",
+"Dharson",
+"Jeevan",
+"Naachi"
+];
+
+const days=[
+"Monday",
+"Tuesday",
+"Wednesday",
+"Thursday",
+"Friday",
+"Saturday",
+"Sunday"
+];
+
+let data=JSON.parse(
+localStorage.getItem("messData")||"{}"
+);
+
+
+/* CREATE MEMBERS */
+
+function createPeople(){
+
+let html="";
+
+members.forEach((name,i)=>{
+
+html+=`
+
+<div class="person">
+
+<div class="name">
+${name}
+</div>
+
+<div class="meals">
+
+<label>
+🌅
+<input type="checkbox"
+data-member="${i}"
+data-meal="morning"
+onchange="calculate()">
+</label>
+
+<label>
+🌆
+<input type="checkbox"
+data-member="${i}"
+data-meal="evening"
+onchange="calculate()">
+</label>
+
+<label>
+🌙
+<input type="checkbox"
+data-member="${i}"
+data-meal="night"
+onchange="calculate()">
+</label>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("people").innerHTML=html;
+
+}
+
+
+/* LOAD DAY */
+
+function loadDay(){
+
+const day=document.getElementById("day").value;
+
+document
+.querySelectorAll("input[type=checkbox]")
+.forEach((box,index)=>{
+
+box.checked=!!(
+data[day] &&
+data[day][index]
+);
+
+});
+
+calculate();
+
+}
+
+
+/* GET DAILY PRICE */
+
+function dailyPrice(memberIndex,day){
+
+let count=0;
+
+const start=memberIndex*3;
+
+if(data[day] && data[day][start])
+count++;
+
+if(data[day] && data[day][start+1])
+count++;
+
+if(data[day] && data[day][start+2])
+count++;
+
+if(count===1) return 45;
+if(count===2) return 90;
+if(count===3) return 120;
+
+return 0;
+}
+
+
+/* TODAY CALCULATION */
+
+function calculate(){
+
+const boxes=
+document.querySelectorAll(
+"input[type=checkbox]"
+);
+
+let meals=0;
+
+boxes.forEach(box=>{
+
+if(box.checked)
+meals++;
+
+});
+
+
+let bill=0;
+
+members.forEach((member,i)=>{
+
+let count=0;
+
+boxes.forEach(box=>{
+
+if(
+Number(box.dataset.member)===i &&
+box.checked
+){
+count++;
+}
+
+});
+
+if(count===1) bill+=45;
+if(count===2) bill+=90;
+if(count===3) bill+=120;
+
+});
+
+
+document.getElementById("todayMeals")
+.textContent=meals;
+
+document.getElementById("todayBill")
+.textContent=bill;
+
+calculateWeek();
+
+}
+
+
+/* SAVE */
+
+function saveData(){
+
+const day=
+document.getElementById("day").value;
+
+data[day]=[];
+
+document
+.querySelectorAll("input[type=checkbox]")
+.forEach(box=>{
+
+data[day].push(box.checked);
+
+});
+
+localStorage.setItem(
+"messData",
+JSON.stringify(data)
+);
+
+calculate();
+
+alert("Saved successfully ✅");
+
+}
+
+
+/* WEEKLY BILL */
+
+function calculateWeek(){
+
+let total=0;
+
+for(let day=0;day<7;day++){
+
+members.forEach((member,i)=>{
+
+total+=dailyPrice(i,day);
+
+});
+
+}
+
+document.getElementById("weekBill")
+.textContent=total;
+
+}
+
+
+/* DOWNLOAD PDF */
+
+function downloadBill(){
+
+const {jsPDF}=window.jspdf;
+
+const pdf=new jsPDF();
+
+pdf.setFontSize(20);
+
+pdf.text(
+"7-DAY MESS BILL",
+105,
+18,
+{align:"center"}
+);
+
+pdf.setFontSize(10);
+
+pdf.text(
+"1 Meal ₹45 | 2 Meals ₹90 | 3 Meals ₹120",
+105,
+27,
+{align:"center"}
+);
+
+let y=40;
+
+pdf.setFontSize(11);
+
+pdf.text("Member",10,y);
+pdf.text("Meals",120,y);
+pdf.text("Amount",160,y);
+
+pdf.line(10,y+3,200,y+3);
+
+y+=11;
+
+let grandTotal=0;
+
+
+/* EACH MEMBER */
+
+members.forEach((member,i)=>{
+
+let totalMeals=0;
+let totalAmount=0;
+
+for(let day=0;day<7;day++){
+
+let start=i*3;
+
+if(data[day]){
+
+if(data[day][start])
+totalMeals++;
+
+if(data[day][start+1])
+totalMeals++;
+
+if(data[day][start+2])
+totalMeals++;
+
+totalAmount+=dailyPrice(i,day);
+
+}
+
+}
+
+grandTotal+=totalAmount;
+
+pdf.text(member,10,y);
+pdf.text(String(totalMeals),120,y);
+pdf.text("₹"+totalAmount,160,y);
+
+y+=8;
+
+});
+
+
+pdf.line(10,y,200,y);
+
+y+=10;
+
+pdf.setFontSize(13);
+
+pdf.text(
+"GRAND TOTAL",
+10,
+y
+);
+
+pdf.text(
+"₹"+grandTotal,
+160,
+y
+);
+
+y+=12;
+
+pdf.setFontSize(9);
+
+pdf.text(
+"Generated by Mess Tracker",
+105,
+y,
+{align:"center"}
+);
+
+pdf.save("7-Day-Mess-Bill.pdf");
+
+}
+
+
+/* RESET */
+
+function resetData(){
+
+if(confirm("Delete all 7 days?")){
+
+localStorage.removeItem("messData");
+
+data={};
+
+location.reload();
+
+}
+
+}
+
+
+/* START */
+
+createPeople();
+loadDay();
+
+</script>
+
+</body>
+</html>
