@@ -3,73 +3,231 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mess Tracker</title>
+<title>Web Mess Tracker</title>
 
 <style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
 *{
   box-sizing:border-box;
 }
 
-body{
+html,body{
   margin:0;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-  color:#f8fafc;
-  background:
-    radial-gradient(circle at 10% 10%,#064e3b 0,transparent 30%),
-    radial-gradient(circle at 90% 90%,#065f46 0,transparent 30%),
-    #020807;
+  padding:0;
+  min-height:100%;
 }
 
-/* ================= LOGIN ================= */
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:#f8fafc;
+
+  background:
+    radial-gradient(
+      circle at 50% -10%,
+      rgba(37,99,235,.35),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #030712,
+      #0f172a 45%,
+      #020617
+    );
+
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+
+/* =====================================================
+   WEB BACKGROUND
+===================================================== */
+
+.web-bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  opacity:.16;
+}
+
+.web-bg::before,
+.web-bg::after{
+  content:"";
+  position:absolute;
+  inset:-30%;
+  background:
+    repeating-radial-gradient(
+      circle at center,
+      transparent 0 55px,
+      rgba(148,163,184,.35) 56px 58px
+    );
+}
+
+.web-bg::before{
+  transform:rotate(45deg);
+}
+
+.web-bg::after{
+  transform:rotate(-45deg);
+}
+
+
+/* =====================================================
+   RED GLOW
+===================================================== */
+
+.red-glow{
+  position:fixed;
+  width:330px;
+  height:330px;
+  top:-150px;
+  left:-120px;
+  border-radius:50%;
+
+  background:rgba(220,38,38,.3);
+
+  filter:blur(55px);
+
+  z-index:-1;
+}
+
+.blue-glow{
+  position:fixed;
+  width:350px;
+  height:350px;
+  bottom:-150px;
+  right:-130px;
+  border-radius:50%;
+
+  background:rgba(37,99,235,.3);
+
+  filter:blur(55px);
+
+  z-index:-1;
+}
+
+
+/* =====================================================
+   GLASS
+===================================================== */
+
+.glass{
+  background:rgba(15,23,42,.72);
+
+  border:1px solid rgba(148,163,184,.18);
+
+  box-shadow:
+    0 15px 45px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.05);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
 
 #loginPage{
   min-height:100vh;
+
   display:flex;
-  align-items:center;
+
   justify-content:center;
+  align-items:center;
+
   padding:20px;
 }
 
 .login-box{
   width:100%;
   max-width:390px;
+
   padding:30px 24px;
-  border:1px solid #10b981;
-  border-radius:24px;
-  background:rgba(6,20,17,.82);
-  backdrop-filter:blur(18px);
+
+  border-radius:28px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15,23,42,.88),
+      rgba(3,7,18,.82)
+    );
+
+  border:1px solid rgba(239,68,68,.3);
+
   box-shadow:
-    0 0 30px rgba(16,185,129,.18),
-    0 20px 60px rgba(0,0,0,.5);
+    0 25px 70px rgba(0,0,0,.5),
+    0 0 35px rgba(220,38,38,.08);
+
+  backdrop-filter:blur(20px);
 }
 
-.logo{
-  width:72px;
-  height:72px;
+
+/* WEB LOGO */
+
+.web-logo{
+  width:90px;
+  height:90px;
+
   margin:auto;
+
   display:flex;
   align-items:center;
   justify-content:center;
-  border:1px solid #10b981;
+
   border-radius:50%;
-  background:rgba(16,185,129,.08);
-  box-shadow:0 0 25px rgba(16,185,129,.2);
-  font-size:34px;
+
+  font-size:42px;
+
+  background:
+    radial-gradient(
+      circle,
+      #ef4444,
+      #b91c1c 65%,
+      #7f1d1d
+    );
+
+  border:3px solid #e5e7eb;
+
+  box-shadow:
+    0 0 25px rgba(239,68,68,.45),
+    inset 0 0 20px rgba(0,0,0,.3);
 }
 
 .login-box h1{
   text-align:center;
-  margin:16px 0 5px;
-  font-size:25px;
+
+  margin:18px 0 5px;
+
+  font-size:26px;
+
+  color:#ef4444;
+
+  text-shadow:
+    0 0 15px rgba(239,68,68,.35);
 }
 
 .subtitle{
   text-align:center;
+
   color:#94a3b8;
-  font-size:13px;
-  margin-bottom:25px;
+
+  font-size:10px;
+
+  letter-spacing:2px;
+
+  margin-bottom:26px;
 }
+
+
+/* INPUT */
 
 .input-group{
   margin-bottom:15px;
@@ -77,359 +235,829 @@ body{
 
 .input-group label{
   display:block;
+
   margin-bottom:7px;
+
+  font-size:12px;
+
+  font-weight:bold;
+
   color:#cbd5e1;
-  font-size:13px;
 }
 
 .input-group input{
   width:100%;
+
   padding:13px;
+
   border-radius:11px;
-  border:1px solid #334155;
+
   outline:none;
-  background:rgba(2,8,7,.8);
+
   color:white;
-  font-size:14px;
+
+  background:rgba(2,6,23,.75);
+
+  border:1px solid rgba(148,163,184,.2);
 }
 
 .input-group input:focus{
-  border-color:#10b981;
-  box-shadow:0 0 12px rgba(16,185,129,.15);
+  border-color:#ef4444;
+
+  box-shadow:
+    0 0 0 3px rgba(239,68,68,.12);
 }
 
-.login-btn,
-.signup-btn{
-  width:100%;
-  padding:13px;
-  border-radius:11px;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:14px;
+.input-group input::placeholder{
+  color:#64748b;
 }
+
+
+/* LOGIN BUTTON */
 
 .login-btn{
+  width:100%;
+
+  padding:13px;
+
   border:0;
+
+  border-radius:11px;
+
+  cursor:pointer;
+
   color:white;
-  background:linear-gradient(135deg,#059669,#10b981);
+
+  font-size:14px;
+
+  font-weight:bold;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #ef4444
+    );
+
+  box-shadow:
+    0 8px 25px rgba(220,38,38,.25);
 }
 
-.signup-btn{
+.create-btn{
+  width:100%;
+
+  padding:13px;
+
   margin-top:9px;
-  color:#6ee7b7;
-  background:transparent;
-  border:1px solid #047857;
+
+  border-radius:11px;
+
+  cursor:pointer;
+
+  color:#93c5fd;
+
+  background:rgba(30,64,175,.12);
+
+  border:1px solid rgba(59,130,246,.35);
+
+  font-weight:bold;
 }
 
 #error{
   display:none;
+
   margin-top:13px;
+
   padding:10px;
+
   border-radius:9px;
-  border:1px solid #ef4444;
-  background:#350a0a;
-  color:#fca5a5;
+
   text-align:center;
+
+  color:#fecaca;
+
+  background:rgba(127,29,29,.35);
+
+  border:1px solid rgba(239,68,68,.35);
+
   font-size:12px;
 }
 
-/* ================= DASHBOARD ================= */
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
 
 #dashboard{
   display:none;
-  min-height:100vh;
 }
 
 header{
-  padding:16px;
-  background:rgba(2,8,7,.78);
-  border-bottom:1px solid rgba(16,185,129,.2);
+  position:sticky;
+
+  top:0;
+
+  z-index:20;
+
+  padding:13px;
+
+  background:rgba(2,6,23,.8);
+
+  border-bottom:1px solid rgba(239,68,68,.2);
+
   backdrop-filter:blur(18px);
 }
 
-.header-content{
-  max-width:520px;
+.header{
+  max-width:540px;
+
   margin:auto;
+
   display:flex;
-  align-items:center;
+
   justify-content:space-between;
+
+  align-items:center;
 }
 
 .title{
-  font-size:21px;
+  font-size:20px;
+
+  font-weight:bold;
+
+  color:#ef4444;
+
+  text-shadow:
+    0 0 12px rgba(239,68,68,.3);
+}
+
+.user{
+  margin-top:3px;
+
+  color:#64748b;
+
+  font-size:10px;
+}
+
+.user span{
+  color:#60a5fa;
+
   font-weight:bold;
 }
 
-.logged{
-  margin-top:4px;
-  color:#64748b;
-  font-size:11px;
-}
-
-.logged span{
-  color:#6ee7b7;
-}
-
 .logout{
-  padding:8px 12px;
+  padding:8px 11px;
+
   border-radius:9px;
-  background:transparent;
-  color:#f87171;
-  border:1px solid #7f1d1d;
+
   cursor:pointer;
+
+  color:#fca5a5;
+
+  background:rgba(127,29,29,.15);
+
+  border:1px solid rgba(239,68,68,.35);
 }
 
 .container{
-  max-width:520px;
+  width:100%;
+
+  max-width:540px;
+
   margin:auto;
+
   padding:12px;
 }
 
-/* ================= CARDS ================= */
 
-.card{
+/* =====================================================
+   TOP SUMMARY
+===================================================== */
+
+.summary-grid{
+  display:grid;
+
+  grid-template-columns:1fr 1fr;
+
+  gap:10px;
+
   margin-bottom:12px;
+}
+
+.summary-card{
   padding:15px;
-  border-radius:18px;
-  background:rgba(6,20,17,.72);
-  border:1px solid rgba(16,185,129,.18);
-  backdrop-filter:blur(15px);
-  box-shadow:0 10px 30px rgba(0,0,0,.18);
+
+  border-radius:17px;
+
+  background:rgba(15,23,42,.72);
+
+  border:1px solid rgba(148,163,184,.16);
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.25);
 }
 
-.card-title{
-  margin-bottom:9px;
-  color:#94a3b8;
-  font-size:11px;
+.summary-label{
+  color:#64748b;
+
+  font-size:9px;
+
   text-transform:uppercase;
-  letter-spacing:1px;
+
+  letter-spacing:1.2px;
 }
 
-select{
-  width:100%;
-  padding:13px;
-  border-radius:11px;
-  border:1px solid #334155;
-  background:#061410;
+.summary-value{
+  margin-top:6px;
+
+  font-size:24px;
+
+  font-weight:bold;
+}
+
+.today-value{
+  color:#ef4444;
+
+  text-shadow:
+    0 0 12px rgba(239,68,68,.25);
+}
+
+.week-value{
+  color:#60a5fa;
+
+  text-shadow:
+    0 0 12px rgba(96,165,250,.2);
+}
+
+
+/* =====================================================
+   DAY NAVIGATION
+===================================================== */
+
+.day-card{
+  padding:12px;
+
+  margin-bottom:12px;
+
+  border-radius:17px;
+
+  background:rgba(15,23,42,.72);
+
+  border:1px solid rgba(148,163,184,.16);
+}
+
+.day-title{
+  color:#94a3b8;
+
+  font-size:10px;
+
+  text-transform:uppercase;
+
+  letter-spacing:1.3px;
+
+  margin-bottom:9px;
+}
+
+.day-list{
+  display:grid;
+
+  grid-template-columns:
+    repeat(7,1fr);
+
+  gap:5px;
+}
+
+.day-btn{
+  border:0;
+
+  border-radius:9px;
+
+  padding:9px 2px;
+
+  cursor:pointer;
+
+  color:#94a3b8;
+
+  background:rgba(2,6,23,.65);
+
+  border:1px solid rgba(148,163,184,.1);
+
+  font-size:10px;
+
+  transition:.2s;
+}
+
+.day-btn:hover{
+  border-color:#3b82f6;
+
+  color:#93c5fd;
+}
+
+.day-btn.active{
   color:white;
-  outline:none;
-  font-size:14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #2563eb
+    );
+
+  border-color:transparent;
+
+  box-shadow:
+    0 0 14px rgba(37,99,235,.25);
 }
 
-select:focus{
-  border-color:#10b981;
-}
 
-/* ================= PRICES ================= */
+/* =====================================================
+   PRICES
+===================================================== */
 
-.prices{
-  display:flex;
+.price-row{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
   gap:7px;
-  margin-top:12px;
+
+  margin-top:10px;
 }
 
 .price{
-  flex:1;
-  padding:9px 4px;
-  border-radius:10px;
+  padding:8px 3px;
+
   text-align:center;
-  background:rgba(16,185,129,.05);
-  border:1px solid rgba(16,185,129,.15);
-  color:#94a3b8;
-  font-size:10px;
+
+  border-radius:9px;
+
+  background:rgba(2,6,23,.4);
+
+  border:1px solid rgba(148,163,184,.1);
+
+  color:#64748b;
+
+  font-size:9px;
 }
 
 .price strong{
   display:block;
-  color:#6ee7b7;
-  font-size:14px;
-  margin-bottom:3px;
+
+  color:#60a5fa;
+
+  font-size:13px;
+
+  margin-bottom:2px;
 }
 
-/* ================= PERSON ================= */
 
-.person{
+/* =====================================================
+   MEMBER CARD
+===================================================== */
+
+.member-card{
+  padding:13px;
+
+  margin-bottom:10px;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15,23,42,.82),
+      rgba(2,6,23,.72)
+    );
+
+  border:1px solid rgba(148,163,184,.13);
+
+  box-shadow:
+    0 10px 28px rgba(0,0,0,.25);
+
+  transition:
+    transform .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background .2s ease;
+}
+
+
+/* HOVER */
+
+.member-card:hover{
+  transform:translateY(-2px);
+
+  border-color:rgba(239,68,68,.55);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(30,41,59,.9),
+      rgba(15,23,42,.85)
+    );
+
+  box-shadow:
+    0 12px 30px rgba(0,0,0,.35),
+    0 0 18px rgba(239,68,68,.08);
+}
+
+
+/* TOUCH */
+
+.member-card:active{
+  transform:scale(.985);
+
+  border-color:#ef4444;
+
+  box-shadow:
+    0 0 22px rgba(239,68,68,.25);
+}
+
+.member-top{
   display:flex;
+
   align-items:center;
+
   justify-content:space-between;
-  padding:12px;
-  margin-bottom:8px;
-  border-radius:14px;
-  background:rgba(6,20,17,.72);
-  border:1px solid rgba(16,185,129,.12);
+
+  margin-bottom:10px;
+}
+
+.member-name{
+  font-size:14px;
+
+  font-weight:bold;
+
+  color:#f8fafc;
+
   transition:.2s;
 }
 
-.person:hover{
-  border-color:#10b981;
-  box-shadow:0 0 15px rgba(16,185,129,.08);
+.member-card:hover .member-name{
+  color:#f87171;
+
+  text-shadow:
+    0 0 9px rgba(239,68,68,.35);
 }
 
-.name{
-  width:115px;
-  font-size:13px;
-  font-weight:bold;
-}
+.member-number{
+  width:25px;
+  height:25px;
 
-.meals{
   display:flex;
-  gap:6px;
-}
 
-.meal{
-  width:43px;
-  padding:6px 2px;
-  border-radius:9px;
-  text-align:center;
-  background:#061410;
-  color:#94a3b8;
-  font-size:11px;
-  border:1px solid #162e27;
-}
-
-.meal input{
-  display:block;
-  width:18px;
-  height:18px;
-  margin:5px auto 0;
-  accent-color:#10b981;
-}
-
-/* ================= SUMMARY ================= */
-
-.summary-row{
-  display:flex;
-  justify-content:space-between;
   align-items:center;
-  padding:11px 0;
-  border-bottom:1px solid #16332a;
+  justify-content:center;
+
+  border-radius:50%;
+
+  font-size:10px;
+
+  color:#cbd5e1;
+
+  background:#111827;
+
+  border:1px solid #334155;
 }
 
-.summary-row:last-child{
-  border-bottom:0;
+
+/* =====================================================
+   MEAL GRID
+===================================================== */
+
+.meal-grid{
+  display:grid;
+
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:8px;
 }
 
-.summary-label{
+.meal-box{
+  padding:10px 5px;
+
+  text-align:center;
+
+  border-radius:13px;
+
+  cursor:pointer;
+
+  background:rgba(2,6,23,.6);
+
+  border:1px solid rgba(148,163,184,.13);
+
+  transition:.2s;
+}
+
+.meal-box:hover{
+  border-color:#3b82f6;
+
+  background:rgba(30,64,175,.12);
+}
+
+.meal-icon{
+  font-size:20px;
+}
+
+.meal-name{
+  margin-top:4px;
+
+  font-size:9px;
+
   color:#94a3b8;
-  font-size:13px;
+
+  text-transform:uppercase;
+
+  letter-spacing:.6px;
 }
 
-.today{
+.meal-box input{
+  width:18px;
+
+  height:18px;
+
+  margin-top:7px;
+
+  accent-color:#ef4444;
+
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   CHECKED MEAL
+===================================================== */
+
+.meal-box:has(input:checked){
+  background:
+    linear-gradient(
+      145deg,
+      rgba(127,29,29,.35),
+      rgba(30,64,175,.18)
+    );
+
+  border-color:#ef4444;
+
+  box-shadow:
+    0 0 15px rgba(239,68,68,.12);
+}
+
+
+/* =====================================================
+   BOTTOM SUMMARY
+===================================================== */
+
+.bill-card{
+  margin-top:12px;
+
+  padding:15px;
+
+  border-radius:18px;
+
+  background:rgba(15,23,42,.75);
+
+  border:1px solid rgba(148,163,184,.15);
+}
+
+.bill-row{
+  display:flex;
+
+  justify-content:space-between;
+
+  padding:11px 0;
+
+  border-bottom:1px solid rgba(148,163,184,.1);
+}
+
+.bill-row:last-child{
+  border:0;
+}
+
+.bill-label{
+  color:#94a3b8;
+
+  font-size:12px;
+}
+
+.bill-amount{
+  font-weight:bold;
+
   color:#60a5fa;
 }
 
-.amount{
+.bill-total{
   color:#4ade80;
+
+  font-size:18px;
 }
 
-.week{
-  color:#6ee7b7;
-  font-size:21px;
-}
 
-/* ================= BUTTONS ================= */
+/* =====================================================
+   BUTTONS
+===================================================== */
 
 .action{
   width:100%;
+
   padding:13px;
+
   margin-top:8px;
+
   border-radius:11px;
+
   cursor:pointer;
-  font-size:14px;
+
+  font-size:13px;
+
   font-weight:bold;
 }
 
 .save{
   border:0;
+
   color:white;
-  background:linear-gradient(135deg,#047857,#10b981);
+
+  background:
+    linear-gradient(
+      135deg,
+      #dc2626,
+      #2563eb
+    );
+
+  box-shadow:
+    0 8px 22px rgba(37,99,235,.2);
 }
 
 .pdf{
-  border:1px solid #047857;
-  color:#6ee7b7;
-  background:rgba(16,185,129,.08);
+  color:#93c5fd;
+
+  background:rgba(15,23,42,.7);
+
+  border:1px solid rgba(59,130,246,.4);
 }
 
 .reset{
-  border:1px solid #7f1d1d;
-  color:#f87171;
-  background:rgba(127,29,29,.12);
+  color:#fca5a5;
+
+  background:rgba(15,23,42,.7);
+
+  border:1px solid rgba(239,68,68,.35);
 }
 
 .status{
   text-align:center;
-  margin-top:10px;
+
   color:#64748b;
-  font-size:11px;
+
+  font-size:10px;
+
+  margin:12px;
 }
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media(max-width:400px){
 
-  .name{
-    width:100px;
-    font-size:12px;
+  .container{
+    padding:9px;
   }
 
-  .meal{
-    width:39px;
+  .day-btn{
+    font-size:8px;
+
+    padding:8px 1px;
   }
+
+  .member-card{
+    padding:11px;
+  }
+
+  .member-name{
+    font-size:13px;
+  }
+
+  .meal-box{
+    padding:8px 3px;
+  }
+
+  .meal-icon{
+    font-size:18px;
+  }
+
 }
+
+
+/* =====================================================
+   SMALL ANIMATION
+===================================================== */
+
+@keyframes pulseWeb{
+
+  0%,100%{
+    box-shadow:
+      0 0 8px rgba(239,68,68,.1);
+  }
+
+  50%{
+    box-shadow:
+      0 0 18px rgba(239,68,68,.2);
+  }
+
+}
+
+.web-logo{
+  animation:pulseWeb 3s infinite;
+}
+
 </style>
 </head>
 
+
 <body>
 
-<!-- ================= LOGIN PAGE ================= -->
+
+<!-- BACKGROUND -->
+
+<div class="web-bg"></div>
+
+<div class="red-glow"></div>
+
+<div class="blue-glow"></div>
+
+
+<!-- =====================================================
+     LOGIN PAGE
+===================================================== -->
 
 <div id="loginPage">
 
   <div class="login-box">
 
-    <div class="logo">🍽️</div>
+    <div class="web-logo">
+      🕷️
+    </div>
 
-    <h1>Mess Tracker</h1>
+    <h1>
+      WEB MESS
+    </h1>
 
     <div class="subtitle">
-      Secure Individual Account
+      YOUR MESS • YOUR TRACKER
     </div>
 
+
     <div class="input-group">
-      <label>Username</label>
+
+      <label>
+        USERNAME
+      </label>
 
       <input
-        type="text"
         id="username"
+        type="text"
         placeholder="Enter username"
         autocomplete="username"
-        maxlength="20"
       >
+
     </div>
 
+
     <div class="input-group">
-      <label>Password</label>
+
+      <label>
+        PASSWORD
+      </label>
 
       <input
-        type="password"
         id="password"
+        type="password"
         placeholder="Enter password"
         autocomplete="current-password"
       >
+
     </div>
+
 
     <button
       class="login-btn"
       onclick="login()"
     >
-      🔐 LOGIN
+      🕷️ LOGIN
     </button>
 
+
     <button
-      class="signup-btn"
+      class="create-btn"
       onclick="createAccount()"
     >
-      🆕 CREATE ACCOUNT
+      CREATE ACCOUNT
     </button>
+
 
     <div id="error"></div>
 
@@ -438,32 +1066,35 @@ select:focus{
 </div>
 
 
-<!-- ================= DASHBOARD ================= -->
+<!-- =====================================================
+     DASHBOARD
+===================================================== -->
 
 <div id="dashboard">
 
 <header>
 
-  <div class="header-content">
+  <div class="header">
 
     <div>
 
       <div class="title">
-        🍽️ Mess Tracker
+        🕷️ WEB MESS
       </div>
 
-      <div class="logged">
-        User:
-        <span id="loggedUsername"></span>
+      <div class="user">
+        USER:
+        <span id="currentUser"></span>
       </div>
 
     </div>
+
 
     <button
       class="logout"
       onclick="logout()"
     >
-      Logout
+      LOGOUT
     </button>
 
   </div>
@@ -473,209 +1104,237 @@ select:focus{
 
 <div class="container">
 
-  <!-- DAY -->
 
-  <div class="card">
+<!-- =====================================================
+     TOP SUMMARY
+===================================================== -->
 
-    <div class="card-title">
-      Select Day
+<div class="summary-grid">
+
+  <div class="summary-card">
+
+    <div class="summary-label">
+      Today's Bill
     </div>
 
-    <select
-      id="day"
-      onchange="loadDay()"
+    <div
+      class="summary-value today-value"
+      id="topTodayBill"
     >
-      <option value="0">Monday</option>
-      <option value="1">Tuesday</option>
-      <option value="2">Wednesday</option>
-      <option value="3">Thursday</option>
-      <option value="4">Friday</option>
-      <option value="5">Saturday</option>
-      <option value="6">Sunday</option>
-    </select>
-
-    <div class="prices">
-
-      <div class="price">
-        <strong>₹45</strong>
-        1 Meal
-      </div>
-
-      <div class="price">
-        <strong>₹90</strong>
-        2 Meals
-      </div>
-
-      <div class="price">
-        <strong>₹120</strong>
-        3 Meals
-      </div>
-
+      ₹0
     </div>
 
   </div>
 
 
-  <!-- MEMBERS -->
+  <div class="summary-card">
 
-  <div id="people"></div>
-
-
-  <!-- SUMMARY -->
-
-  <div class="card">
-
-    <div class="card-title">
-      Bill Summary
+    <div class="summary-label">
+      Weekly Bill
     </div>
 
-    <div class="summary-row">
-
-      <span class="summary-label">
-        🍽️ Today's Meals
-      </span>
-
-      <strong
-        class="today"
-        id="todayMeals"
-      >
-        0
-      </strong>
-
-    </div>
-
-    <div class="summary-row">
-
-      <span class="summary-label">
-        💰 Today's Bill
-      </span>
-
-      <strong class="amount">
-        ₹<span id="todayBill">0</span>
-      </strong>
-
-    </div>
-
-    <div class="summary-row">
-
-      <span class="summary-label">
-        📊 Weekly Bill
-      </span>
-
-      <strong class="week">
-        ₹<span id="weekBill">0</span>
-      </strong>
-
+    <div
+      class="summary-value week-value"
+      id="topWeekBill"
+    >
+      ₹0
     </div>
 
   </div>
 
-
-  <button
-    class="action save"
-    onclick="saveData()"
-  >
-    💾 Save Today's Data
-  </button>
+</div>
 
 
-  <button
-    class="action pdf"
-    onclick="downloadBill()"
-  >
-    📄 Download Weekly Bill PDF
-  </button>
+<!-- =====================================================
+     DAY SELECTOR
+===================================================== -->
 
+<div class="day-card">
 
-  <button
-    class="action reset"
-    onclick="resetData()"
-  >
-    🗑️ Reset My Data
-  </button>
-
-
-  <div
-    class="status"
-    id="status"
-  >
-    Ready
+  <div class="day-title">
+    SELECT DAY
   </div>
+
+
+  <div class="day-list">
+
+    <button
+      class="day-btn active"
+      onclick="selectDay(0)"
+    >
+      MON
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(1)"
+    >
+      TUE
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(2)"
+    >
+      WED
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(3)"
+    >
+      THU
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(4)"
+    >
+      FRI
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(5)"
+    >
+      SAT
+    </button>
+
+    <button
+      class="day-btn"
+      onclick="selectDay(6)"
+    >
+      SUN
+    </button>
+
+  </div>
+
+
+  <div class="price-row">
+
+    <div class="price">
+      <strong>₹45</strong>
+      1 MEAL
+    </div>
+
+    <div class="price">
+      <strong>₹90</strong>
+      2 MEALS
+    </div>
+
+    <div class="price">
+      <strong>₹120</strong>
+      3 MEALS
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     MEMBERS
+===================================================== -->
+
+<div id="people"></div>
+
+
+<!-- =====================================================
+     BILL SUMMARY
+===================================================== -->
+
+<div class="bill-card">
+
+  <div class="bill-row">
+
+    <span class="bill-label">
+      🍽️ Today's Meals
+    </span>
+
+    <span
+      class="bill-amount"
+      id="todayMeals"
+    >
+      0
+    </span>
+
+  </div>
+
+
+  <div class="bill-row">
+
+    <span class="bill-label">
+      💰 Today's Bill
+    </span>
+
+    <span class="bill-amount">
+      ₹<span id="todayBill">0</span>
+    </span>
+
+  </div>
+
+
+  <div class="bill-row">
+
+    <span class="bill-label">
+      🕸️ Weekly Bill
+    </span>
+
+    <span class="bill-total">
+      ₹<span id="weekBill">0</span>
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================================
+     ACTION BUTTONS
+===================================================== -->
+
+<button
+  class="action save"
+  onclick="saveData()"
+>
+  🕸️ SAVE TODAY
+</button>
+
+
+<button
+  class="action pdf"
+  onclick="downloadBill()"
+>
+  📄 DOWNLOAD WEEKLY BILL PDF
+</button>
+
+
+<button
+  class="action reset"
+  onclick="resetData()"
+>
+  🗑️ RESET MY DATA
+</button>
+
+
+<div
+  class="status"
+  id="status"
+>
+  Ready
+</div>
+
 
 </div>
 
 </div>
 
 
-<!-- ================= FIREBASE ================= -->
+<script>
 
-<script type="module">
-
-import {
-  initializeApp
-}
-from
-"https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
-
-import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-}
-from
-"https://www.gstatic.com/firebasejs/12.17.1/firebase-auth.js";
-
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  setDoc,
-  deleteDoc
-}
-from
-"https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
-
-
-/* ================= FIREBASE CONFIG ================= */
-
-const firebaseConfig = {
-
-  apiKey:
-  "AIzaSyCIgLESwQOF5U7SaxDxrunIbeqIgAgviv4",
-
-  authDomain:
-  "messtracker-804ba.firebaseapp.com",
-
-  projectId:
-  "messtracker-804ba",
-
-  storageBucket:
-  "messtracker-804ba.firebasestorage.app",
-
-  messagingSenderId:
-  "694377672778",
-
-  appId:
-  "1:694377672778:web:bfac90f8d46f45991d76b3"
-
-};
-
-
-/* ================= START FIREBASE ================= */
-
-const app =
-  initializeApp(firebaseConfig);
-
-const auth =
-  getAuth(app);
-
-const db =
-  getFirestore(app);
-
-
-/* ================= MEMBERS ================= */
+/* =====================================================
+   DATA
+===================================================== */
 
 const members=[
 
@@ -691,24 +1350,57 @@ const members=[
 
 ];
 
+const days=[
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday"
+];
+
+
+let currentUser=
+  localStorage.getItem(
+    "messCurrentUser"
+  );
+
+let selectedDay=0;
 
 let data={};
 
-let currentUser=null;
 
-let currentUsername="";
+/* =====================================================
+   ACCOUNTS
+===================================================== */
+
+function getAccounts(){
+
+  return JSON.parse(
+    localStorage.getItem(
+      "messAccounts"
+    ) || "{}"
+  );
+
+}
 
 
-/* ================= ERROR ================= */
+/* =====================================================
+   ERROR
+===================================================== */
 
 function showError(message){
 
-  const box=
-    document.getElementById("error");
+  const error=
+    document.getElementById(
+      "error"
+    );
 
-  box.textContent=message;
+  error.textContent=message;
 
-  box.style.display="block";
+  error.style.display="block";
+
 }
 
 
@@ -721,106 +1413,298 @@ function hideError(){
 }
 
 
-/* ================= STATUS ================= */
+/* =====================================================
+   CREATE ACCOUNT
+===================================================== */
 
-function setStatus(message){
+function createAccount(){
 
-  document.getElementById(
-    "status"
-  ).textContent=message;
+  hideError();
 
-}
-
-
-/* ================= USERNAME ================= */
-
-function cleanUsername(username){
-
-  return username
+  const username=
+    document.getElementById(
+      "username"
+    ).value
     .trim()
     .toLowerCase();
 
+  const password=
+    document.getElementById(
+      "password"
+    ).value;
+
+
+  if(
+    !/^[a-z0-9_]{3,20}$/.test(
+      username
+    )
+  ){
+
+    showError(
+      "Username: 3-20 letters, numbers or _"
+    );
+
+    return;
+  }
+
+
+  if(password.length<4){
+
+    showError(
+      "Password must contain at least 4 characters."
+    );
+
+    return;
+  }
+
+
+  const accounts=
+    getAccounts();
+
+
+  if(accounts[username]){
+
+    showError(
+      "Username already exists."
+    );
+
+    return;
+  }
+
+
+  accounts[username]={
+    password:password
+  };
+
+
+  localStorage.setItem(
+    "messAccounts",
+    JSON.stringify(accounts)
+  );
+
+
+  alert(
+    "Account created successfully ✅"
+  );
+
+
+  document.getElementById(
+    "password"
+  ).value="";
+
 }
 
 
-function validUsername(username){
+/* =====================================================
+   LOGIN
+===================================================== */
 
-  return /^[a-zA-Z0-9_]{3,20}$/
-    .test(username);
+function login(){
+
+  hideError();
+
+  const username=
+    document.getElementById(
+      "username"
+    ).value
+    .trim()
+    .toLowerCase();
+
+  const password=
+    document.getElementById(
+      "password"
+    ).value;
+
+
+  const accounts=
+    getAccounts();
+
+
+  if(!accounts[username]){
+
+    showError(
+      "Username not found."
+    );
+
+    return;
+  }
+
+
+  if(
+    accounts[username].password !==
+    password
+  ){
+
+    showError(
+      "Incorrect password."
+    );
+
+    return;
+  }
+
+
+  currentUser=username;
+
+
+  localStorage.setItem(
+    "messCurrentUser",
+    currentUser
+  );
+
+
+  openDashboard();
 
 }
 
 
-/*
- Firebase internally needs an
- email address.
+/* =====================================================
+   OPEN DASHBOARD
+===================================================== */
 
- User never sees this.
-*/
+function openDashboard(){
 
-function internalEmail(username){
+  document.getElementById(
+    "loginPage"
+  ).style.display="none";
 
-  return username +
-    "@messtracker-804ba.firebaseapp.com";
+
+  document.getElementById(
+    "dashboard"
+  ).style.display="block";
+
+
+  document.getElementById(
+    "currentUser"
+  ).textContent=currentUser;
+
+
+  loadUserData();
+
+  createPeople();
+
+  selectDay(0);
 
 }
 
 
-/* ================= CREATE MEMBERS ================= */
+/* =====================================================
+   LOAD USER DATA
+===================================================== */
+
+function loadUserData(){
+
+  data=JSON.parse(
+
+    localStorage.getItem(
+      "messData_"+currentUser
+    ) || "{}"
+
+  );
+
+}
+
+
+/* =====================================================
+   CREATE MEMBERS
+===================================================== */
 
 function createPeople(){
 
   let html="";
 
-  members.forEach((name,i)=>{
 
-    html+=`
+  members.forEach(
+    (name,index)=>{
 
-      <div class="person">
+      html+=`
 
-        <div class="name">
-          ${name}
+      <div class="member-card">
+
+        <div class="member-top">
+
+          <div class="member-name">
+            ${name}
+          </div>
+
+          <div class="member-number">
+            ${index+1}
+          </div>
+
         </div>
 
-        <div class="meals">
 
-          <label class="meal">
-            🌅
+        <div class="meal-grid">
+
+
+          <label class="meal-box">
+
+            <div class="meal-icon">
+              🌅
+            </div>
+
+            <div class="meal-name">
+              Morning
+            </div>
+
             <input
               type="checkbox"
-              data-member="${i}"
-              data-meal="morning"
+              data-member="${index}"
+              data-meal="0"
               onchange="calculate()"
             >
+
           </label>
 
-          <label class="meal">
-            🌆
+
+          <label class="meal-box">
+
+            <div class="meal-icon">
+              🌆
+            </div>
+
+            <div class="meal-name">
+              Evening
+            </div>
+
             <input
               type="checkbox"
-              data-member="${i}"
-              data-meal="evening"
+              data-member="${index}"
+              data-meal="1"
               onchange="calculate()"
             >
+
           </label>
 
-          <label class="meal">
-            🌙
+
+          <label class="meal-box">
+
+            <div class="meal-icon">
+              🌙
+            </div>
+
+            <div class="meal-name">
+              Night
+            </div>
+
             <input
               type="checkbox"
-              data-member="${i}"
-              data-meal="night"
+              data-member="${index}"
+              data-meal="2"
               onchange="calculate()"
             >
+
           </label>
+
 
         </div>
 
       </div>
 
-    `;
+      `;
 
-  });
+    }
+  );
+
 
   document.getElementById(
     "people"
@@ -829,364 +1713,41 @@ function createPeople(){
 }
 
 
-/* ================= CREATE ACCOUNT ================= */
+/* =====================================================
+   SELECT DAY
+===================================================== */
 
-window.createAccount=async function(){
+function selectDay(day){
 
-  hideError();
+  selectedDay=day;
 
-  const username=
-    cleanUsername(
-      document.getElementById(
-        "username"
-      ).value
-    );
 
-  const password=
-    document.getElementById(
-      "password"
-    ).value;
+  document
+    .querySelectorAll(
+      ".day-btn"
+    )
+    .forEach(
+      (button,index)=>{
 
-
-  if(!validUsername(username)){
-
-    showError(
-      "Username must be 3-20 characters."
-    );
-
-    return;
-  }
-
-
-  if(password.length<6){
-
-    showError(
-      "Password must contain at least 6 characters."
-    );
-
-    return;
-  }
-
-
-  try{
-
-    const usernameRef=
-      doc(
-        db,
-        "usernames",
-        username
-      );
-
-    const existing=
-      await getDoc(usernameRef);
-
-
-    if(existing.exists()){
-
-      showError(
-        "Username already exists."
-      );
-
-      return;
-    }
-
-
-    const email=
-      internalEmail(username);
-
-
-    const result=
-      await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password
-      );
-
-
-    await setDoc(
-      usernameRef,
-      {
-        uid:result.user.uid,
-        username:username
-      }
-    );
-
-
-    await setDoc(
-      doc(
-        db,
-        "users",
-        result.user.uid
-      ),
-      {
-        username:username,
-        meals:{}
-      }
-    );
-
-
-    alert(
-      "Account created successfully ✅"
-    );
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    showError(
-      "Unable to create account."
-    );
-
-  }
-
-};
-
-
-/* ================= LOGIN ================= */
-
-window.login=async function(){
-
-  hideError();
-
-  const username=
-    cleanUsername(
-      document.getElementById(
-        "username"
-      ).value
-    );
-
-  const password=
-    document.getElementById(
-      "password"
-    ).value;
-
-
-  if(!validUsername(username)){
-
-    showError(
-      "Enter a valid username."
-    );
-
-    return;
-  }
-
-
-  if(!password){
-
-    showError(
-      "Enter your password."
-    );
-
-    return;
-  }
-
-
-  try{
-
-    const usernameRef=
-      doc(
-        db,
-        "usernames",
-        username
-      );
-
-    const snapshot=
-      await getDoc(usernameRef);
-
-
-    if(!snapshot.exists()){
-
-      showError(
-        "Username not found."
-      );
-
-      return;
-    }
-
-
-    const email=
-      internalEmail(username);
-
-
-    await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    showError(
-      "Invalid username or password."
-    );
-
-  }
-
-};
-
-
-/* ================= LOGOUT ================= */
-
-window.logout=async function(){
-
-  await signOut(auth);
-
-};
-
-
-/* ================= AUTH STATE ================= */
-
-onAuthStateChanged(
-  auth,
-  async user=>{
-
-    if(user){
-
-      currentUser=user;
-
-
-      const snapshot=
-        await getDoc(
-          doc(
-            db,
-            "users",
-            user.uid
-          )
+        button.classList.toggle(
+          "active",
+          index===day
         );
 
-
-      if(snapshot.exists()){
-
-        const userData=
-          snapshot.data();
-
-        currentUsername=
-          userData.username || "";
-
       }
+    );
 
 
-      document.getElementById(
-        "loggedUsername"
-      ).textContent=
-        currentUsername;
-
-
-      document.getElementById(
-        "loginPage"
-      ).style.display="none";
-
-
-      document.getElementById(
-        "dashboard"
-      ).style.display="block";
-
-
-      createPeople();
-
-      await loadUserData();
-
-      loadDay();
-
-    }
-
-    else{
-
-      currentUser=null;
-
-      data={};
-
-      currentUsername="";
-
-
-      document.getElementById(
-        "loginPage"
-      ).style.display="flex";
-
-
-      document.getElementById(
-        "dashboard"
-      ).style.display="none";
-
-    }
-
-  }
-);
-
-
-/* ================= USER DOCUMENT ================= */
-
-function userDoc(){
-
-  return doc(
-    db,
-    "users",
-    currentUser.uid
-  );
+  loadDay();
 
 }
 
 
-/* ================= LOAD DATA ================= */
+/* =====================================================
+   LOAD DAY
+===================================================== */
 
-async function loadUserData(){
-
-  if(!currentUser)
-    return;
-
-
-  try{
-
-    const snapshot=
-      await getDoc(
-        userDoc()
-      );
-
-
-    if(snapshot.exists()){
-
-      const saved=
-        snapshot.data();
-
-      data=
-        saved.meals || {};
-
-    }
-
-    setStatus(
-      "☁️ Online data loaded"
-    );
-
-  }
-
-  catch(error){
-
-    console.error(error);
-
-    setStatus(
-      "Unable to load data"
-    );
-
-  }
-
-}
-
-
-/* ================= LOAD DAY ================= */
-
-window.loadDay=function(){
-
-  const day=
-    document.getElementById(
-      "day"
-    ).value;
-
+function loadDay(){
 
   document
     .querySelectorAll(
@@ -1196,8 +1757,10 @@ window.loadDay=function(){
       (box,index)=>{
 
         box.checked=!!(
-          data[day] &&
-          data[day][index]
+
+          data[selectedDay] &&
+          data[selectedDay][index]
+
         );
 
       }
@@ -1206,10 +1769,12 @@ window.loadDay=function(){
 
   calculate();
 
-};
+}
 
 
-/* ================= DAILY PRICE ================= */
+/* =====================================================
+   DAILY PRICE
+===================================================== */
 
 function dailyPrice(
   memberIndex,
@@ -1246,20 +1811,25 @@ function dailyPrice(
   if(count===1)
     return 45;
 
+
   if(count===2)
     return 90;
 
+
   if(count===3)
     return 120;
+
 
   return 0;
 
 }
 
 
-/* ================= CALCULATE ================= */
+/* =====================================================
+   CALCULATE TODAY
+===================================================== */
 
-window.calculate=function(){
+function calculate(){
 
   const boxes=
     document.querySelectorAll(
@@ -1269,36 +1839,41 @@ window.calculate=function(){
 
   let meals=0;
 
-  boxes.forEach(box=>{
-
-    if(box.checked)
-      meals++;
-
-  });
-
-
   let bill=0;
 
 
+  boxes.forEach(
+    box=>{
+
+      if(box.checked)
+        meals++;
+
+    }
+  );
+
+
   members.forEach(
-    (member,i)=>{
+    (member,index)=>{
 
       let count=0;
 
-      boxes.forEach(box=>{
 
-        if(
-          Number(
-            box.dataset.member
-          )===i &&
-          box.checked
-        ){
+      boxes.forEach(
+        box=>{
 
-          count++;
+          if(
+            Number(
+              box.dataset.member
+            )===index &&
+            box.checked
+          ){
+
+            count++;
+
+          }
 
         }
-
-      });
+      );
 
 
       if(count===1)
@@ -1324,85 +1899,64 @@ window.calculate=function(){
   ).textContent=bill;
 
 
+  document.getElementById(
+    "topTodayBill"
+  ).textContent=
+    "₹"+bill;
+
+
   calculateWeek();
 
-};
+}
 
 
-/* ================= SAVE ================= */
+/* =====================================================
+   SAVE
+===================================================== */
 
-window.saveData=async function(){
+function saveData(){
 
-  if(!currentUser){
-
-    alert(
-      "Please login first."
-    );
-
-    return;
-  }
-
-
-  const day=
-    document.getElementById(
-      "day"
-    ).value;
-
-
-  data[day]=[];
+  data[selectedDay]=[];
 
 
   document
     .querySelectorAll(
       "input[type=checkbox]"
     )
-    .forEach(box=>{
+    .forEach(
+      box=>{
 
-      data[day].push(
-        box.checked
-      );
+        data[selectedDay].push(
+          box.checked
+        );
 
-    });
-
-
-  try{
-
-    await setDoc(
-      userDoc(),
-      {
-        username:currentUsername,
-        meals:data,
-        updatedAt:
-          new Date().toISOString()
-      },
-      {
-        merge:true
       }
     );
 
 
-    setStatus(
-      "☁️ Saved successfully"
-    );
+  localStorage.setItem(
 
-    calculate();
+    "messData_"+currentUser,
 
-  }
+    JSON.stringify(data)
 
-  catch(error){
-
-    console.error(error);
-
-    alert(
-      "Unable to save data."
-    );
-
-  }
-
-};
+  );
 
 
-/* ================= WEEKLY BILL ================= */
+  document.getElementById(
+    "status"
+  ).textContent=
+    "✓ "+days[selectedDay]+" saved successfully";
+
+
+  calculate();
+
+}
+
+
+/* =====================================================
+   WEEKLY BILL
+===================================================== */
 
 function calculateWeek(){
 
@@ -1416,10 +1970,13 @@ function calculateWeek(){
   ){
 
     members.forEach(
-      (member,i)=>{
+      (member,index)=>{
 
         total+=
-          dailyPrice(i,day);
+          dailyPrice(
+            index,
+            day
+          );
 
       }
     );
@@ -1431,22 +1988,20 @@ function calculateWeek(){
     "weekBill"
   ).textContent=total;
 
+
+  document.getElementById(
+    "topWeekBill"
+  ).textContent=
+    "₹"+total;
+
 }
 
 
-/* ================= PDF ================= */
+/* =====================================================
+   PDF
+===================================================== */
 
-window.downloadBill=function(){
-
-  if(!currentUser){
-
-    alert(
-      "Please login first."
-    );
-
-    return;
-  }
-
+function downloadBill(){
 
   const script=
     document.createElement(
@@ -1460,9 +2015,8 @@ window.downloadBill=function(){
 
   script.onload=function(){
 
-    const {
-      jsPDF
-    }=window.jspdf;
+    const {jsPDF}=
+      window.jspdf;
 
 
     const pdf=
@@ -1475,35 +2029,29 @@ window.downloadBill=function(){
       "7-DAY MESS BILL",
       105,
       18,
-      {
-        align:"center"
-      }
+      {align:"center"}
     );
 
 
     pdf.setFontSize(10);
 
     pdf.text(
-      "Username: "+currentUsername,
+      "Username: "+currentUser,
       105,
-      26,
-      {
-        align:"center"
-      }
+      27,
+      {align:"center"}
     );
 
 
     pdf.text(
-      "1 Meal ₹45 | 2 Meals ₹90 | 3 Meals ₹120",
+      "1 Meal Rs.45 | 2 Meals Rs.90 | 3 Meals Rs.120",
       105,
-      33,
-      {
-        align:"center"
-      }
+      34,
+      {align:"center"}
     );
 
 
-    let y=46;
+    let y=47;
 
 
     pdf.setFontSize(11);
@@ -1542,7 +2090,7 @@ window.downloadBill=function(){
 
 
     members.forEach(
-      (member,i)=>{
+      (member,index)=>{
 
         let totalMeals=0;
 
@@ -1556,23 +2104,34 @@ window.downloadBill=function(){
         ){
 
           const start=
-            i*3;
+            index*3;
 
 
           if(data[day]){
 
-            if(data[day][start])
+            if(
+              data[day][start]
+            )
               totalMeals++;
 
-            if(data[day][start+1])
+
+            if(
+              data[day][start+1]
+            )
               totalMeals++;
 
-            if(data[day][start+2])
+
+            if(
+              data[day][start+2]
+            )
               totalMeals++;
 
 
             totalAmount+=
-              dailyPrice(i,day);
+              dailyPrice(
+                index,
+                day
+              );
 
           }
 
@@ -1589,14 +2148,16 @@ window.downloadBill=function(){
           y
         );
 
+
         pdf.text(
           String(totalMeals),
           120,
           y
         );
 
+
         pdf.text(
-          "₹"+totalAmount,
+          "Rs."+totalAmount,
           160,
           y
         );
@@ -1621,14 +2182,16 @@ window.downloadBill=function(){
 
     pdf.setFontSize(13);
 
+
     pdf.text(
       "GRAND TOTAL",
       10,
       y
     );
 
+
     pdf.text(
-      "₹"+grandTotal,
+      "Rs."+grandTotal,
       160,
       y
     );
@@ -1639,13 +2202,12 @@ window.downloadBill=function(){
 
     pdf.setFontSize(9);
 
+
     pdf.text(
-      "Generated by Mess Tracker",
+      "Generated by Web Mess Tracker",
       105,
       y,
-      {
-        align:"center"
-      }
+      {align:"center"}
     );
 
 
@@ -1660,69 +2222,92 @@ window.downloadBill=function(){
     script
   );
 
-};
+}
 
 
-/* ================= RESET ================= */
+/* =====================================================
+   RESET
+===================================================== */
 
-window.resetData=async function(){
-
-  if(!currentUser)
-    return;
-
+function resetData(){
 
   if(
     !confirm(
-      "Delete your entire week's data?"
+      "Delete all your weekly data?"
     )
-  ){
-
+  )
     return;
 
-  }
+
+  localStorage.removeItem(
+    "messData_"+currentUser
+  );
 
 
-  try{
-
-    await deleteDoc(
-      userDoc()
-    );
+  data={};
 
 
-    data={};
+  loadDay();
 
 
-    document
-      .querySelectorAll(
-        "input[type=checkbox]"
-      )
-      .forEach(
-        box=>{
-          box.checked=false;
-        }
-      );
+  document.getElementById(
+    "status"
+  ).textContent=
+    "Data reset successfully";
+
+}
 
 
-    calculate();
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout(){
+
+  currentUser=null;
+
+  data={};
 
 
-    setStatus(
-      "🗑️ Your data was deleted"
-    );
+  localStorage.removeItem(
+    "messCurrentUser"
+  );
 
-  }
 
-  catch(error){
+  document.getElementById(
+    "dashboard"
+  ).style.display="none";
 
-    console.error(error);
 
-    alert(
-      "Unable to reset data."
-    );
+  document.getElementById(
+    "loginPage"
+  ).style.display="flex";
 
-  }
 
-};
+  document.getElementById(
+    "username"
+  ).value="";
+
+
+  document.getElementById(
+    "password"
+  ).value="";
+
+
+  hideError();
+
+}
+
+
+/* =====================================================
+   AUTO LOGIN
+===================================================== */
+
+if(currentUser){
+
+  openDashboard();
+
+}
 
 </script>
 
